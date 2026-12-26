@@ -53,6 +53,9 @@ WORKDIR /root/LibRetro
 ARG CORE=lutro
 ENV PACKAGE=$CORE
 
+ARG UPDATE=true
+ENV UPDATE=$UPDATE
+
 # Copy project files and fetch source
 COPY ./config/options /root/config/
 COPY ./packages*/${CORE} /root/packages/

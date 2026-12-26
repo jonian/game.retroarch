@@ -26,6 +26,11 @@ on:
         options:
           - armv7
           - arm64
+      update:
+        description: Update
+        required: true
+        type: boolean
+        default: true
 
 jobs:
   build:
@@ -36,6 +41,7 @@ jobs:
       CORE: ${{ github.event.inputs.core }}
       DEVICE: ${{ github.event.inputs.device }}
       ARCH: ${{ github.event.inputs.arch }}
+      UPDATE: ${{ github.event.inputs.update }}
 
     steps:
       - uses: actions/checkout@v4

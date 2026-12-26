@@ -5,6 +5,7 @@ set -e
 CORE="${CORE:-lutro}"
 ARCH="${ARCH:-armv7}"
 DEVICE="${DEVICE:-RPi4}"
+UPDATE="${UPDATE:-true}"
 
 if [ "${ARCH}" = "arm64" ]; then
   PLATFORM="linux/arm64"
@@ -25,6 +26,7 @@ docker build \
   --build-arg JOBS="${JOBS:-$cpu_cores}" \
   --build-arg DEVICE="${DEVICE}" \
   --build-arg CORE="${CORE}" \
+  --build-arg UPDATE="${UPDATE}" \
   --tag $image_name \
   $current_dir
 

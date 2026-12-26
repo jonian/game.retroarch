@@ -2,9 +2,11 @@
 
 . /root/config/options
 
-cd $LAKKA_DIR
-./libretro_update.sh --packages ${PACKAGE}
-cd $WORKDIR
+if [ "${UPDATE}" != "false" ]; then
+  cd $LAKKA_DIR
+  ./libretro_update.sh --packages ${PACKAGE}
+  cd $WORKDIR
+fi
 
 . ${LAKKA_DIR}/config/functions
 . ${PACKAGE_DIR}/package.mk
