@@ -23,6 +23,10 @@ RUN apt-get update && apt-get install -yq \
       libpcap-dev \
       libzip-dev \
       libzstd-dev \
+      liblz4-dev \
+      libwebp-dev \
+      libcurl4-openssl-dev \
+      libfontconfig-dev \
       libspeex-dev \
       libelf-dev \
       zlib1g-dev \
