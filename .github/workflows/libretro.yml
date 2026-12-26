@@ -20,7 +20,7 @@ jobs:
             arch: arm64
 
     name: libretro-${{ matrix.device }}-${{ matrix.arch }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
 
     env:
       CORE: ${{ github.event.inputs.core }}

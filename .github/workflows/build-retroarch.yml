@@ -32,7 +32,7 @@ on:
 jobs:
   build:
     name: libreelec-${{ github.event.inputs.libreelec }}-${{ github.event.inputs.device }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.inputs.libreelec >= 12 && (github.event.inputs.device == 'RPi4' || github.event.inputs.device == 'RPi5') && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
 
     env:
       LIBREELEC: ${{ github.event.inputs.libreelec }}

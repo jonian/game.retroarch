@@ -35,7 +35,7 @@ on:
 jobs:
   build:
     name: libretro-${{ github.event.inputs.device }}-${{ github.event.inputs.arch }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
 
     env:
       CORE: ${{ github.event.inputs.core }}

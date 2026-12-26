@@ -24,7 +24,7 @@ jobs:
             device: RPi5
 
     name: libreelec-${{ matrix.libreelec }}-${{ matrix.device }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.libreelec >= 12 && matrix.device != 'RPi2' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
 
     env:
       LIBREELEC: ${{ matrix.libreelec }}
