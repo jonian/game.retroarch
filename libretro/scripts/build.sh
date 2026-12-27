@@ -24,6 +24,10 @@ fi
 
 cd $PKG_BUILD
 
+if [ "$(type -t pre_configure_target)" = "function" ]; then
+  pre_configure_target
+fi
+
 if [ "$(type -t pre_make_target)" = "function" ]; then
   pre_make_target
 fi
