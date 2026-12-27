@@ -1,0 +1,6 @@
+#!/bin/bash
+
+make_target() {
+  cmake $PKG_CMAKE_OPTS_TARGET . -Bbuild
+  cmake --build build/ --target pcsx2_libretro --config Release --parallel "${JOBS}"
+}
