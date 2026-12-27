@@ -9,10 +9,19 @@ fi
 . ${LAKKA_DIR}/config/functions
 . ${LAKKA_DIR}/projects/${PROJECT}/options
 . ${LAKKA_DIR}/projects/${PROJECT}/devices/${DEVICE}/options
+
+if [ "${PROJECT}" = "RPi" ]; then
+  VULKAN="no"
+fi
+
 . ${LAKKA_DIR}/config/arch.${ARCH}
 . ${LAKKA_DIR}/config/graphic
 
 . ${PACKAGE_DIR}/package.mk
+
+if [ "${VULKAN_SUPPORT}" = "no" ]; then
+  PKG_CMAKE_OPTS_TARGET+=" -DUSE_VULKAN=OFF"
+fi
 
 PKG_ARCH="${PKG_ARCH:-$ARCH}"
 PKG_BUILD="${PKG_BUILD:-$SOURCE_DIR}"
