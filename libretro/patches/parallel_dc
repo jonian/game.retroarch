@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# RPi5 runs a 16K page kernel. The Makefile drops our CFLAGS, so set it via CC/CXX
+if [[ "${ARCH}" = "aarch64" && "${DEVICE}" = "RPi5" ]]; then
+  export CC="${CC} -DPAGE_SIZE=16384"
+  export CXX="${CXX} -DPAGE_SIZE=16384"
+fi
