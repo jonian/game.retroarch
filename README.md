@@ -1,3 +1,3 @@
 # RetroArch
 
-KODI addon for RetroArch. Currently supports only LibreELEC 11 for RPi4/RPi5 armv7.
+KODI addon for RetroArch. Currently supports only LibreELEC 12 for RPi2/RPi3/RPi4/RPi5.

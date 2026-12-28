@@ -9,19 +9,15 @@ on:
         description: RetroArch version
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
       matrix:
-        libreelec: [9, 10, 11, 12]
+        libreelec: [12]
         device: [RPi2, RPi4, RPi5]
-        exclude:
-          - libreelec: 9
-            device: RPi4
-          - libreelec: 9
-            device: RPi5
-          - libreelec: 10
-            device: RPi5
 
     name: libreelec-${{ matrix.libreelec }}-${{ matrix.device }}
     runs-on: ${{ matrix.libreelec >= 12 && matrix.device != 'RPi2' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
@@ -41,10 +37,45 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Build RetroArch
-        run: JOBS=$(nproc) sh retroarch/build.sh
+        run: |
+          JOBS=$(nproc) sh retroarch/build.sh
+          gzip -9 -c build/game.retroarch > "game.retroarch.LE${LIBREELEC}.${DEVICE}.gz"
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: game.retroarch.LE${{ matrix.libreelec }}.${{ matrix.device }}-${{ github.event.inputs.version }}
-          path: build/game.retroarch
+          name: game.retroarch.LE${{ matrix.libreelec }}.${{ matrix.device }}
+          path: game.retroarch.LE${{ matrix.libreelec }}.${{ matrix.device }}.gz
+
+  release:
+    needs: build
+    name: release
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package Addon
+        id: addon
+        run: |
+          python3 package.py
+          zip=$(basename package/game.retroarch-*.zip .zip)
+          echo "tag=v${zip#game.retroarch-}" >> "$GITHUB_OUTPUT"
+
+      - name: Download Binaries
+        uses: actions/download-artifact@v4
+        with:
+          pattern: game.retroarch.LE*
+          path: binaries
+          merge-multiple: true
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.addon.outputs.tag }}
+          name: ${{ steps.addon.outputs.tag }}
+          body: RetroArch ${{ github.event.inputs.version }}
+          target_commitish: ${{ github.sha }}
+          files: |
+            package/*.zip
+            binaries/*.gz

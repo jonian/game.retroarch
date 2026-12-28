@@ -8,7 +8,7 @@ DATA_PATH = os.path.join(ROOT_PATH, 'addon.xml')
 PKGS_PATH = os.path.join(ROOT_PATH, 'package')
 
 SKIP_DIRS = ['package', 'build', 'retroarch', 'libretro']
-SKIP_FILE = ['package.py']
+SKIP_FILE = ['package.py', 'game.retroarch']
 SKIP_NAME = ['__pycache__']
 
 
