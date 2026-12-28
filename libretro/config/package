@@ -19,10 +19,6 @@ fi
 
 . ${PACKAGE_DIR}/package.mk
 
-if [ "${VULKAN_SUPPORT}" = "no" ]; then
-  PKG_CMAKE_OPTS_TARGET+=" -DUSE_VULKAN=OFF"
-fi
-
 PKG_ARCH="${PKG_ARCH:-$ARCH}"
 PKG_BUILD="${PKG_BUILD:-$SOURCE_DIR}"
 
