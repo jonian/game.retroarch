@@ -2,6 +2,11 @@
 
 . /etc/os-release
 
+# Raspbian moved Buster from archive.raspbian.org to legacy.raspbian.org
+if [ "${VERSION_CODENAME}" = "buster" ]; then
+  sed -i 's|archive.raspbian.org|legacy.raspbian.org|g' /etc/apt/sources.list /etc/apt/sources.list.d/*.list
+fi
+
 # Add the Deb-Multimedia repository to get FFmpeg 6 on Debian Bookworm
 if [ "${VERSION_CODENAME}" = "bookworm" ]; then
   echo "deb https://www.deb-multimedia.org ${VERSION_CODENAME} main" \
