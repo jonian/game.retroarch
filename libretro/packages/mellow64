@@ -1,0 +1,23 @@
+#!/bin/bash
+
+PKG_NAME="mellow64"
+PKG_VERSION="020a1fd90e8a984c741fffb5cddf97af60bfb67d"
+PKG_LICENSE="GPLv3"
+PKG_SITE="https://github.com/jonian/libretro-mellow64"
+PKG_URL="${PKG_SITE}.git"
+PKG_DEPENDS_TARGET="toolchain zlib"
+PKG_LONGDESC="A Nintendo 64 emulator focused on accuracy and simplicity."
+PKG_TOOLCHAIN="cmake"
+GET_SKIP_SUBMODULE="yes"
+
+PKG_CMAKE_OPTS_TARGET="-DCMAKE_BUILD_TYPE=Release"
+
+post_patch() {
+  # parallel-rsp references an undefined nested submodule, so skip recursion
+  git -C "${SOURCE_DIR}" submodule update --init --depth 1
+}
+
+makeinstall_target() {
+  mkdir -p ${INSTALL}/usr/lib/libretro
+    cp -v ${PKG_BUILD}/build/mellow64_libretro.so ${INSTALL}/usr/lib/libretro/
+}
